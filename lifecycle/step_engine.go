@@ -259,7 +259,7 @@ STEPS:
 		// (a dot-path, say). Steps without State have no identity and are not passed to it; they
 		// run in the context they inherited, which for nested engines is the parent step's context.
 		stepCtx := ctx
-		if r.WithStepContext != nil {
+		if r.WithStepContext != nil && step.HasState() {
 			if stepName := step.GetStepStateName(); stepName != "" {
 				stepCtx = r.WithStepContext(stepCtx, stepName)
 			}

@@ -267,6 +267,10 @@ func TestWithStepContextOnlyForStatedSteps(t *testing.T) {
 				Steps: []Step{
 					&SimpleStep{Name: "child1", Run: mockSuccess.Run},
 					&SimpleStep{Name: "child2", Run: mockSuccess.Run},
+					&ParallelSteps{
+						Name:  "parallel",
+						Steps: []Step{&SimpleStep{Name: "p1", Run: mockSuccess.Run}},
+					},
 				},
 			},
 		},
