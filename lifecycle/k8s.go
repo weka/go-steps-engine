@@ -36,6 +36,7 @@ func (o *K8sObject) GetSummaryAttributes() map[string]string {
 	return map[string]string{
 		"object_name":      o.Object.GetName(),
 		"object_namespace": o.Object.GetNamespace(),
+		"object_uid":       string(o.Object.GetUID()),
 		"kind":             o.Object.GetObjectKind().GroupVersionKind().Kind,
 	}
 }

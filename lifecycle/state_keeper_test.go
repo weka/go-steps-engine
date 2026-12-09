@@ -250,6 +250,7 @@ func TestK8sObject_BasicOperations(t *testing.T) {
 		ObjectMeta: metav1.ObjectMeta{
 			Name:      "test-object",
 			Namespace: "test-namespace",
+			UID:       "test-uid",
 		},
 	}
 
@@ -264,6 +265,7 @@ func TestK8sObject_BasicOperations(t *testing.T) {
 	attrs := stateKeeper.GetSummaryAttributes()
 	assert.Equal(t, "test-object", attrs["object_name"])
 	assert.Equal(t, "test-namespace", attrs["object_namespace"])
+	assert.Equal(t, "test-uid", attrs["object_uid"])
 
 	// Test summary string
 	summary := stateKeeper.GetSummary()
